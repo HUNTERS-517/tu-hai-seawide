@@ -1,0 +1,78 @@
+.item > summary {
+  gap: 4px;
+}
+
+/* Dòng điểm theo đảo trong expand của player. */
+.allocations .allocRow {
+  display: flex;
+  justify-content: space-between;
+  /* Cùng mép tên: hạng 17px + avatar 29px + hai gap 4px, trừ padding khối 10px. */
+  padding: 7px 2px 7px 44px;
+  font-size: 10px;
+  color: var(--text-secondary, #5d707b);
+}
+
+.allocRow > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.allocations .allocRow b {
+  color: var(--text-primary, #2a3740);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score > b {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.changes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--text-secondary, #5d707b);
+}
+
+.rankUp,
+.rankDown {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.rankUp {
+  color: var(--accent, #0d8a65);
+}
+
+.rankDown {
+  color: var(--danger, #b42318);
+}
+
+.allocationDelta {
+  color: var(--text-secondary, #5d707b);
+  font-weight: 400;
+}
+
+.allocRow:hover,
+.allocRow:focus-visible {
+  background: var(--surface-track, #e4e9ec);
+  border-radius: 3px;
+}
+
+.allocRow:focus-visible {
+  outline: 1px solid var(--accent, #0d8a65);
+  outline-offset: 2px;
+}
