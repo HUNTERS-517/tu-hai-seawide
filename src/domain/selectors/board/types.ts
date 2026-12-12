@@ -71,6 +71,7 @@ export interface NodeBoardEntry {
   // Phe đang chiếm (undefined = chưa ai chiếm) — tô màu row.
   owner?: Faction;
   total: number;
+  scoreDelta?: number;
   scores: FactionScore[];
   attackers: Attacker[];
 }
