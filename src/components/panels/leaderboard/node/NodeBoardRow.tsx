@@ -110,7 +110,17 @@ export function NodeBoardRow({
             aria-label={NODE_STATUS[status].label}
           />
         )}
-        <b>{compact(entry.total)}</b>
+        <div className={styles.score}>
+          <b>{compact(entry.total)}</b>
+          <span
+            className={styles.scoreDelta}
+            title="Điểm tăng so với ngày trước"
+          >
+            {entry.scoreDelta === undefined
+              ? "—"
+              : `${entry.scoreDelta >= 0 ? "+" : ""}${compact(entry.scoreDelta)}`}
+          </span>
+        </div>
         <ChevronRight size={13} />
       </summary>
       <div className={`${shared.allocation} ${styles.nodeAllocation}`}>

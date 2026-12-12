@@ -24,7 +24,7 @@
    tổng điểm màu xanh lá kiểu Matrix, glow nhẹ. */
 .centerSummary .rankCell,
 .centerSummary .nodeTitle,
-.centerSummary > b {
+.centerSummary .score > b {
   color: #00b140;
   text-shadow: 0 0 3px rgba(0, 255, 65, 0.3);
 }
@@ -79,8 +79,41 @@ button.sortActive {
 /* Thanh sort có nút lọc boss bên trái, nút sort vẫn ở mép phải. */
 div.sortBar {
   align-items: center;
+  gap: 6px;
 }
 
 div.sortBar > :last-child {
   margin-left: auto;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score > b {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.scoreDelta {
+  font-size: 9px;
+  color: var(--text-muted, #8b9aa4);
+}
+
+.todayFilter {
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: var(--surface-subtle, #eff2f4);
+  color: var(--text-muted, #7d8f9a);
+  font-size: 9px;
+}
+
+.todayActive {
+  background: var(--accent, #0d8a65);
+  color: var(--surface, #fff);
 }

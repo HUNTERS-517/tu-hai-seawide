@@ -1,4 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, type LucideIcon } from "lucide-react";
+import { useMemo } from "react";
+import { usePreviousDay } from "../../usePreviousDay";
+import { nodeChanges } from "../../../../domain/selectors/board/nodeChanges";
 import { useFocusIslandOnBoard } from "../../../../hooks/useFocusIsland";
 import { useFitMap } from "../../../../hooks/useFitMap";
 import { BossFilter } from "./BossFilter";
@@ -31,15 +34,22 @@ export function NodeBoard({
 }) {
   const focusIslandOnBoard = useFocusIslandOnBoard();
   const fitMap = useFitMap(500);
+  const previous = usePreviousDay();
+  const comparedNodes = useMemo(
+    () => nodeChanges(nodes, previous),
+    [nodes, previous]
+  );
   const {
     filter,
     toggleFilter,
     clearFilter,
     boss,
+    todayOnly,
+    toggleToday,
     sort,
     cycleSort,
     displayNodes,
-  } = useNodeBoardFilter(nodes, canvasIconByNode);
+  } = useNodeBoardFilter(comparedNodes, canvasIconByNode);
   const { Icon: SortIcon, suffix } = SORT_UI[sort];
   return (
     <>
@@ -59,6 +69,15 @@ export function NodeBoard({
             onClear={boss.clear}
           />
         )}
+        <button
+          type="button"
+          className={`${styles.todayFilter} ${todayOnly ? styles.todayActive : ""}`}
+          aria-pressed={todayOnly}
+          title="Lọc cứ điểm có điểm tăng trong ngày đang xem"
+          onClick={toggleToday}
+        >
+          Nay
+        </button>
         <button
           className={`${shared.sortOption} ${sort !== "none" ? styles.sortActive : ""}`}
           title="Bấm để đổi: giảm dần → tăng dần → không sort (theo số đảo 1-1, 1-2 …)."

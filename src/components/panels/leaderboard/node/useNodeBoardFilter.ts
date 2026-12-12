@@ -64,6 +64,7 @@ export function useNodeBoardFilter(
   const filterMode = usePanel((state) => state.filterMode);
   const [filter, setFilter] = useState<NodeBoardFilter | null>(null);
   const [sort, setSort] = useState<ScoreSort>("none");
+  const [todayOnly, setTodayOnly] = useState(false);
   const byPill = useMemo(
     () =>
       filter
@@ -73,8 +74,15 @@ export function useNodeBoardFilter(
         : nodes,
     [nodes, canvasIconByNode, filter]
   );
-  const { filtered, ...boss } = useBossFilter(nodes, byPill);
-  const active = filter !== null || boss.active;
+  const byDay = useMemo(
+    () =>
+      todayOnly
+        ? byPill.filter((entry) => (entry.scoreDelta ?? 0) > 0)
+        : byPill,
+    [byPill, todayOnly]
+  );
+  const { filtered, ...boss } = useBossFilter(nodes, byDay);
+  const active = filter !== null || boss.active || todayOnly;
   const highlight = useMemo(
     () =>
       active && filterMode
@@ -98,6 +106,8 @@ export function useNodeBoardFilter(
       setFilter(sameFilter(filter, next) ? null : next),
     clearFilter: () => setFilter(null),
     boss,
+    todayOnly,
+    toggleToday: () => setTodayOnly((value) => !value),
     sort,
     cycleSort: () => setSort(NEXT_SORT[sort]),
     displayNodes,
