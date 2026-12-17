@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronRight } from "lucide-react";
-import { compact } from "../../../../utils/format";
+import { compact, formatDelta } from "../../../../utils/format";
 import { PlayerIdentity } from "../../../shared/PlayerIdentity";
 import { togglePlayerFilter } from "../../../../stores/commands";
 import { usePanel } from "../../../../stores/panel";
@@ -182,10 +182,4 @@ export function PlayerBoard({ players }: { players: LeaderboardPlayer[] }) {
       })}
     </>
   );
-}
-
-function formatDelta(value: number | undefined) {
-  return value === undefined
-    ? "—"
-    : `${value >= 0 ? "+" : ""}${compact(value)}`;
 }
