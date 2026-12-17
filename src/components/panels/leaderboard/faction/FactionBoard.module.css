@@ -1,15 +1,41 @@
 /* Tiêu đề board: tổng điểm ST 4 phe đẩy hẳn phải, cùng dòng chữ h2. */
 .headRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  margin: 10px 0 25px;
 }
 
+/* Margin h2 (lệch trên/dưới) chuyển lên headRow để khối tổng điểm canh giữa
+   đúng theo chữ tiêu đề. */
+div.headRow h2 {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .headRow {
+    margin-top: 12px;
+  }
+}
+
+/* Tổng điểm + dòng chênh lệch ngày trước, canh phải. */
 .headTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.headTotal b {
   font-size: 11px;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
   color: var(--text-primary, #33424c);
+}
+
+.headTotal small {
+  font-size: 8px;
+  color: var(--text-secondary, #5d707b);
 }
 
 .factionDetail {

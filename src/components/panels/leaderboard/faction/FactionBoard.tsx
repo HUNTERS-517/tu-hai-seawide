@@ -7,7 +7,7 @@ import {
 } from "react";
 import { ChevronRight } from "lucide-react";
 import { factionFlagUrl } from "../../../../data/factionFlags";
-import { compact } from "../../../../utils/format";
+import { compact, formatDelta } from "../../../../utils/format";
 import {
   factionChanges,
   rankFactions,
@@ -53,6 +53,17 @@ export function FactionBoard({ factions }: { factions: FactionBoardEntry[] }) {
     () => factions.reduce((total, entry) => total + entry.score, 0),
     [factions]
   );
+  // Điểm 4 phe tăng so với ngày trước; thiếu baseline phe nào → "—".
+  const totalDelta = useMemo(
+    () =>
+      displayFactions.every((entry) => entry.scoreDelta !== undefined)
+        ? displayFactions.reduce(
+            (total, entry) => total + (entry.scoreDelta ?? 0),
+            0
+          )
+        : undefined,
+    [displayFactions]
+  );
   // Highlight riêng theo nhiên liệu (fallback Điểm phe khi dump thiếu fuel).
   const highlightById = useMemo(
     () => rankFactionsForHighlight(factions),
@@ -71,8 +82,11 @@ export function FactionBoard({ factions }: { factions: FactionBoardEntry[] }) {
             </p>
           </InfoHint>
         </h2>
-        <span className={styles.headTotal} title="Tổng điểm ST của 4 phe">
-          {compact(totalScore)}
+        <span className={styles.headTotal}>
+          <b title="Tổng điểm ST của 4 phe">{compact(totalScore)}</b>
+          <small title="Tổng điểm 4 phe tăng so với ngày trước">
+            {formatDelta(totalDelta)}
+          </small>
         </span>
       </div>
       <div className={shared.sortBar}>
