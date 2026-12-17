@@ -15,10 +15,27 @@ button.guildToggle:hover {
   color: var(--accent, #0d8a65);
 }
 
-.guildToggle b {
+.guildToggle .score {
   margin-left: auto;
-  font-weight: 400;
+}
+
+/* Điểm + chênh lệch ngày trước xếp dọc, canh phải. */
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
   font-variant-numeric: tabular-nums;
+}
+
+.score b {
+  font-weight: 400;
+}
+
+.score small {
+  font-size: 8px;
+  color: var(--text-secondary, #5d707b);
 }
 
 .guildToggle > svg {

@@ -9,6 +9,7 @@ import { ChevronRight } from "lucide-react";
 import { factionFlagUrl } from "../../../../data/factionFlags";
 import { compact } from "../../../../utils/format";
 import {
+  factionChanges,
   rankFactions,
   rankFactionsForHighlight,
   sortGuilds,
@@ -18,6 +19,7 @@ import { usePanel } from "../../../../stores/panel";
 import { ResponsiveFactionSummary } from "../../../shared/faction/FactionSummary";
 import { InfoHint } from "../../../shared/InfoHint";
 import { FactionIslandDetails } from "../../BaseDetails/FactionIslandDetails";
+import { usePreviousDay } from "../../usePreviousDay";
 import { GuildList } from "./GuildAccordion";
 import styles from "./FactionBoard.module.css";
 import background from "../../../shared/faction/FactionBackground.module.css";
@@ -27,10 +29,11 @@ import type { FactionBoardEntry } from "../../../../domain/selectors/board/types
 export function FactionBoard({ factions }: { factions: FactionBoardEntry[] }) {
   const openFaction = usePanel((state) => state.openFaction);
   const [sortByScore, setSortByScore] = useState(false);
+  const previous = usePreviousDay();
 
   const displayFactions = useMemo(() => {
     const sortBy = sortByScore ? "score" : "power";
-    return factions.map((entry) => ({
+    return factionChanges(factions, previous).map((entry) => ({
       ...entry,
       guilds: sortGuilds(entry.guilds, sortBy).map((guild) => ({
         ...guild,
@@ -41,7 +44,7 @@ export function FactionBoard({ factions }: { factions: FactionBoardEntry[] }) {
         ),
       })),
     }));
-  }, [factions, sortByScore]);
+  }, [factions, previous, sortByScore]);
 
   // List giữ thứ tự cố định; số hạng vẫn là thứ hạng theo điểm phe.
   const rankById = useMemo(() => rankFactions(factions), [factions]);

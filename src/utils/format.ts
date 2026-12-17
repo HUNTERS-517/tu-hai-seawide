@@ -13,6 +13,10 @@ export const compact = (value: number): string => {
   return `${truncated}${suffix}`;
 };
 
+// Chênh lệch so với ngày trước: "+1.2M" / "-300k"; chưa có baseline → "—".
+export const formatDelta = (value: number | undefined): string =>
+  value === undefined ? "—" : `${value >= 0 ? "+" : ""}${compact(value)}`;
+
 const ROMAN: [number, string][] = [
   [1000, "M"],
   [900, "CM"],

@@ -4,9 +4,11 @@ import { buildLiveData } from "../../data/sea-live";
 import { hasSnapshot, loadSnapshot } from "../../data/snapshots";
 import { useDataset } from "../../stores/dataset";
 import type { PlayerBoardBaseline } from "../../domain/selectors/board/playerChanges";
+import type { FactionBoardBaseline } from "../../domain/selectors/board/factionChanges";
 import type { Island } from "../../types";
 
-type DailyBaseline = PlayerBoardBaseline & { islands: Island[] };
+type DailyBaseline = PlayerBoardBaseline &
+  FactionBoardBaseline & { islands: Island[] };
 
 // Chỉ so với đúng ngày trước trong cùng đợt và cụm đang xem.
 export function usePreviousDay(): DailyBaseline | undefined {

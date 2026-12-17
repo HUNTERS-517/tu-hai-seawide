@@ -1,7 +1,7 @@
 import { factionTextColor } from "../../../utils/theme";
 import { Fuel, HandFist } from "lucide-react";
 import { factionFlagUrl } from "../../../data/factionFlags";
-import { compact } from "../../../utils/format";
+import { compact, formatDelta } from "../../../utils/format";
 import { getFactionIcon } from "./factionIcons";
 import styles from "./FactionSummary.module.css";
 import type { FactionBoardEntry } from "../../../domain/selectors/board/types";
@@ -106,10 +106,37 @@ export function ResponsiveFactionSummary({
         </span>
         <FactionFlag entry={entry} />
         <FactionLines entry={entry} showIslandStats={false} />
-        <ScoreCol entry={entry} />
+        <BoardScoreCol entry={entry} />
         <FactionIslandStats entry={entry} />
+        {entry.fuel != null && (
+          <span className={styles.fuel}>
+            <small title="Tổng Nhiên Liệu">
+              <Fuel size={9} />
+              {compact(entry.fuel)}
+            </small>
+            <small
+              className={styles.delta}
+              title="Nhiên liệu tăng so với ngày trước"
+            >
+              {formatDelta(entry.fuelDelta)}
+            </small>
+          </span>
+        )}
       </div>
     </div>
+  );
+}
+
+// Cột phải card BXH Phe: tổng điểm, dưới là điểm tăng so với ngày trước.
+// Tổng Nhiên Liệu + nhiên liệu tăng nằm riêng, ngang hàng ba thống kê đảo.
+function BoardScoreCol({ entry }: { entry: FactionBoardEntry }) {
+  return (
+    <span className={`${styles.scoreCol} ${styles.boardScore}`}>
+      <b>{compact(entry.score)}</b>
+      <small className={styles.delta} title="Điểm tăng so với ngày trước">
+        {formatDelta(entry.scoreDelta)}
+      </small>
+    </span>
   );
 }
 

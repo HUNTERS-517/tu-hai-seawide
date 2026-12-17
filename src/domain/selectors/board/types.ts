@@ -30,6 +30,8 @@ export interface GuildScore {
   nodes: number;
   // Thành viên sort theo điểm — dữ liệu cho drill-down guild → thành viên.
   members: GuildMember[];
+  // Điểm tăng so với ngày trước (undefined = chưa có baseline).
+  scoreDelta?: number;
   power?: number;
   server?: number;
   guildId?: string;
@@ -42,6 +44,7 @@ export interface GuildMember {
   nodes: number;
   power?: number;
   server?: number;
+  scoreDelta?: number;
 }
 
 export type SortBy = "power" | "score";
@@ -61,6 +64,9 @@ export interface FactionBoardEntry extends Faction {
   // Tổng Nhiên Liệu phe, undefined = dump thiếu fuel (data cũ)
   // — UI ẩn "(nhiên liệu)", highlight fallback Điểm phe (factionHighlight).
   fuel?: number;
+  // Điểm / nhiên liệu tăng so với ngày trước (undefined = chưa có baseline).
+  scoreDelta?: number;
+  fuelDelta?: number;
   guilds: GuildScore[];
 }
 

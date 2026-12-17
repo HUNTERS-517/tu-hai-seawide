@@ -1,5 +1,5 @@
 import { ChevronRight, Users } from "lucide-react";
-import { compact } from "../../../../utils/format";
+import { compact, formatDelta } from "../../../../utils/format";
 import { PlayerIdentity } from "../../../shared/PlayerIdentity";
 import {
   selectGuildMember,
@@ -53,7 +53,7 @@ function GuildAccordion({
         onClick={() => toggleGuildFilter(guild.guild)}
       >
         <GuildLabel guild={guild} />
-        <b>{compact(guild.score)}</b>
+        <ScoreCell score={guild.score} delta={guild.scoreDelta} />
         <ChevronRight
           size={13}
           className={open ? styles.chevronOpen : undefined}
@@ -122,9 +122,19 @@ function MemberList({
             nodeCount={member.nodes}
             power={member.power}
           />
-          <b>{compact(member.score)}</b>
+          <ScoreCell score={member.score} delta={member.scoreDelta} />
         </button>
       ))}
     </div>
+  );
+}
+
+// Điểm + dòng nhỏ điểm tăng so với ngày trước.
+function ScoreCell({ score, delta }: { score: number; delta?: number }) {
+  return (
+    <span className={styles.score}>
+      <b>{compact(score)}</b>
+      <small title="Điểm tăng so với ngày trước">{formatDelta(delta)}</small>
+    </span>
   );
 }
