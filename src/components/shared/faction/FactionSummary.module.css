@@ -158,6 +158,11 @@
   gap: 2px;
   font-size: 9px;
   font-style: italic;
+  color: var(--text-secondary, #5d707b);
+}
+
+/* Delta nhiên liệu nhạt hơn tổng (tổng đã dùng text-secondary). */
+.fuel > .delta {
   color: var(--text-muted, #8496a1);
 }
 
