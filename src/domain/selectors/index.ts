@@ -7,6 +7,7 @@ export {
   buildServerLeaderboard,
   buildNodeBoard,
   buildFactionBoard,
+  factionChanges,
   NO_GUILD,
   rankFactions,
   rankFactionsForHighlight,
