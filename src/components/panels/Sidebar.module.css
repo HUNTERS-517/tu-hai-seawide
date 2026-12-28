@@ -1,0 +1,39 @@
+.sidebar {
+  width: 335px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border, #dfe4e8);
+  background: var(--surface-panel, #f8fafa);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Giữ cuộn trong cột BXH trên desktop. */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (min-width: 1600px) {
+  .sidebar {
+    width: 370px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 290px;
+  }
+}
+
+@media (max-width: 1200px) {
+  /* min-height 1 màn: đổi sang tab/board ngắn hơn thì page không co lại —
+     co lại là browser kẹp scrollY, cả trang giật lên như vừa refresh. */
+  .sidebar {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--border, #dfe4e8);
+    max-height: none;
+    min-height: 100dvh;
+  }
+}

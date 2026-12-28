@@ -1,0 +1,171 @@
+.inspector {
+  display: flex;
+  flex: 0 0 clamp(280px, 32%, 360px);
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border, #dfe4e8);
+  border-radius: 9px;
+  background: var(--surface-panel, #f8fafa);
+}
+
+.controls {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  min-height: 38px;
+  padding-inline: 6px;
+}
+
+.nodeControls {
+  display: none;
+}
+
+.close {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  min-height: 40px;
+  align-self: flex-start;
+  color: var(--text-secondary, #5d707b);
+}
+
+.close:hover {
+  color: var(--accent, #0d8a65);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.handle {
+  display: none;
+}
+
+/* Màn hẹp giữ toàn bộ bề rộng map. Sheet không chặn phần màn phía trên. */
+@media (max-width: 1000px) {
+  .inspector {
+    --inspector-edge: bottom;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1050;
+    height: min(52dvh, 460px);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -6px 24px #0003;
+    animation: sheetEnter 220ms ease-out;
+    transition: height 220ms ease-in-out;
+  }
+
+  .inspector[data-closing="true"] {
+    animation: sheetExit 220ms ease-in forwards;
+    pointer-events: none;
+  }
+
+  .inspector[data-expanded="true"] {
+    height: 90dvh;
+  }
+
+  .close {
+    flex-basis: 44px;
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .controls {
+    display: flex;
+    min-height: 44px;
+  }
+
+  .handle {
+    position: absolute;
+    inset: 0 52px;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+  }
+
+  .handle span {
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--text-muted, #7d8f9a);
+  }
+}
+
+/* Màn ngang thấp dành chiều cao cho map, chi tiết trượt từ cạnh phải. */
+@media (max-width: 1000px) and (max-height: 760px) and (orientation: landscape) {
+  .inspector,
+  .inspector[data-expanded="true"] {
+    --inspector-edge: right;
+    animation-name: drawerEnter;
+    inset: 0 0 0 auto;
+    width: clamp(280px, 40vw, 360px);
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    border-radius: 16px 0 0 16px;
+    box-shadow: -6px 0 24px #0003;
+    transition: none;
+  }
+
+  .inspector[data-closing="true"] {
+    animation-name: drawerExit;
+  }
+
+  .controls.nodeControls,
+  .handle {
+    display: none;
+  }
+}
+
+@keyframes drawerEnter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerExit {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheetEnter {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetExit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspector,
+  .inspector[data-expanded="true"],
+  .inspector[data-closing="true"] {
+    animation: none;
+    transition: none;
+  }
+}
