@@ -10,11 +10,11 @@ export const ROUTE_GAP = ROUTE_DASH * 2;
 // Route dẫn đe dọa vào node cần thủ / tranh chấp: một màu (một chiều) hoặc
 // hai màu xen kẽ (hai phe đe dọa lẫn nhau).
 export interface RouteEdgeData extends Record<string, unknown> {
-  dashColors?: [string] | [string, string];
+  secondaryStyle?: CSSProperties;
   history?: {
     previous: {
       style?: CSSProperties;
-      dashColors?: [string] | [string, string];
+      secondaryStyle?: CSSProperties;
     };
     delay: number;
     duration: number;
@@ -35,7 +35,8 @@ export function buildMapEdges(
   // nodeId → phe đang đe dọa node cần thủ / tranh chấp.
   attackerByNode: ReadonlyMap<string, string> = new Map(),
   // Node còn khóa ở ngày đang xem — route chạm node khóa vẽ nét đứt mờ.
-  lockedIds: ReadonlySet<string> = new Set()
+  lockedIds: ReadonlySet<string> = new Set(),
+  defendNodeIds: ReadonlySet<string> = new Set()
 ): Edge<RouteEdgeData>[] {
   const byId = new Map(islands.map((island) => [island.id, island]));
   const factionColor = (id: string | undefined) => {
@@ -84,22 +85,36 @@ export function buildMapEdges(
     const sourceAttacker = threatVia(route.source, target);
     const targetAttacker = threatVia(route.target, source);
     if (sourceAttacker || targetAttacker) {
-      const dashColors: [string] | [string, string] =
-        sourceAttacker && targetAttacker && sourceAttacker !== targetAttacker
-          ? [sourceAttacker, targetAttacker]
-          : [(sourceAttacker ?? targetAttacker)!];
-      // Một màu: đoạn màu – trống. Hai màu: màu 1 – trống – màu 2 – trống;
-      // path này chỉ vẽ màu 1, RouteEdge vẽ màu 2 lệch nửa chu kỳ.
-      const gap =
-        dashColors.length === 2 ? ROUTE_DASH + ROUTE_GAP * 2 : ROUTE_GAP;
-      return {
-        ...base,
-        data: { dashColors },
-        style: {
-          stroke: dashColors[0],
+      // Mỗi hướng chiếm một ô 48px. Căn giữa chấm và gạch trong cùng
+      // khoảng 16px để khoảng cách giữa các dấu luôn đều.
+      const step = ROUTE_DASH + ROUTE_GAP;
+      const period = sourceAttacker && targetAttacker ? 2 * step : step;
+      const mark = (
+        end: string,
+        stroke: string,
+        offset: number
+      ): CSSProperties => {
+        const dot = defendNodeIds.has(end);
+        const length = dot ? 0 : ROUTE_DASH;
+        return {
+          stroke,
           strokeWidth: 8,
           opacity: filterActive ? 0.1 : 0.8,
-          strokeDasharray: `${ROUTE_DASH} ${gap}`,
+          strokeLinecap: dot ? "round" : "butt",
+          strokeDasharray: `${length} ${period - length}`,
+          strokeDashoffset: -(offset + (dot ? ROUTE_DASH / 2 : 0)),
+        };
+      };
+      return {
+        ...base,
+        style: sourceAttacker
+          ? mark(route.source, sourceAttacker, 0)
+          : mark(route.target, targetAttacker!, 0),
+        data: {
+          secondaryStyle:
+            sourceAttacker && targetAttacker
+              ? mark(route.target, targetAttacker, step)
+              : undefined,
         },
       };
     }

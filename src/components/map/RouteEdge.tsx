@@ -6,40 +6,24 @@ import {
   type EdgeProps,
   type InternalNode,
 } from "@xyflow/react";
-import {
-  ROUTE_DASH,
-  ROUTE_GAP,
-  type RouteEdgeData,
-} from "../../domain/buildMapEdges";
+import { type RouteEdgeData } from "../../domain/buildMapEdges";
 import { useId, type CSSProperties } from "react";
 
 function RoutePaths({
   path,
   style,
-  dashColors,
+  secondaryStyle,
 }: {
   path: string;
   style?: CSSProperties;
-  dashColors?: [string] | [string, string];
+  secondaryStyle?: CSSProperties;
 }) {
-  if (dashColors?.length !== 2)
-    return <BaseEdge path={path} style={style} interactionWidth={0} />;
   return (
     <>
-      <BaseEdge
-        path={path}
-        style={{ ...style, stroke: dashColors[0] }}
-        interactionWidth={0}
-      />
-      <BaseEdge
-        path={path}
-        interactionWidth={0}
-        style={{
-          ...style,
-          stroke: dashColors[1],
-          strokeDashoffset: -(ROUTE_DASH + ROUTE_GAP),
-        }}
-      />
+      <BaseEdge path={path} style={style} interactionWidth={0} />
+      {secondaryStyle && (
+        <BaseEdge path={path} style={secondaryStyle} interactionWidth={0} />
+      )}
     </>
   );
 }
@@ -75,7 +59,11 @@ export function RouteEdge({
   const history = data?.history;
   if (!history)
     return (
-      <RoutePaths path={path} style={style} dashColors={data?.dashColors} />
+      <RoutePaths
+        path={path}
+        style={style}
+        secondaryStyle={data?.secondaryStyle}
+      />
     );
   const maskPath = history.reverse
     ? `M ${to.x},${to.y} L ${from.x},${from.y}`
@@ -152,11 +140,15 @@ export function RouteEdge({
         <RoutePaths
           path={path}
           style={history.previous.style}
-          dashColors={history.previous.dashColors}
+          secondaryStyle={history.previous.secondaryStyle}
         />
       </g>
       <g mask={`url(#${maskId})`}>
-        <RoutePaths path={path} style={style} dashColors={data?.dashColors} />
+        <RoutePaths
+          path={path}
+          style={style}
+          secondaryStyle={data?.secondaryStyle}
+        />
       </g>
     </>
   );

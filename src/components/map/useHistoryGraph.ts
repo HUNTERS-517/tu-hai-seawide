@@ -74,7 +74,9 @@ export function useHistoryGraph(nodes: AppNode[], edges: Edge[]) {
         false,
         undefined,
         undefined,
-        from.attackerByNode
+        from.attackerByNode,
+        undefined,
+        from.defendNodeIds
       ).map((edge) => [edge.id, edge])
     );
     const nextEdges = buildMapEdges(
@@ -84,7 +86,9 @@ export function useHistoryGraph(nodes: AppNode[], edges: Edge[]) {
       false,
       undefined,
       undefined,
-      to.attackerByNode
+      to.attackerByNode,
+      undefined,
+      to.defendNodeIds
     ).map((edge) => {
       const old = oldEdges.get(edge.id)!;
       const changed =
@@ -99,7 +103,7 @@ export function useHistoryGraph(nodes: AppNode[], edges: Edge[]) {
             ? {
                 previous: {
                   style: old.style,
-                  dashColors: old.data?.dashColors,
+                  secondaryStyle: old.data?.secondaryStyle,
                 },
                 ...cue,
                 slot: index,

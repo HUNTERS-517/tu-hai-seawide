@@ -158,7 +158,8 @@ export function useMapGraph(): { nodes: AppNode[]; edges: Edge[] } {
         // Edge neutral đậm hơn node: opacity mặc định 0.55 → 0.6875.
         Math.min(1, neutralOpacity * 1.25),
         attackerByNode,
-        new Set(lockedUntil.keys())
+        new Set(lockedUntil.keys()),
+        defendNodeIds
       ),
     [
       routes,
@@ -167,6 +168,7 @@ export function useMapGraph(): { nodes: AppNode[]; edges: Edge[] } {
       neutralColor,
       neutralOpacity,
       attackerByNode,
+      defendNodeIds,
       lockedUntil,
     ]
   );

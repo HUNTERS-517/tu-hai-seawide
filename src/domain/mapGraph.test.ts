@@ -277,7 +277,7 @@ test("Routes from the threatening faction draw dashes in its color", () => {
   );
   assert.equal(one[0]?.data, undefined);
   assert.equal(one[0]?.style?.stroke, "#123456");
-  assert.deepEqual(one[1]?.data?.dashColors, ["#abcdef"]);
+  assert.equal(one[1]?.style?.stroke, "#abcdef");
   assert.equal(one[1]?.style?.strokeDasharray, "16 32");
   // Route không chạm node bị tấn công giữ nguyên style cũ.
   assert.equal(one[2]?.data, undefined);
@@ -297,8 +297,52 @@ test("Routes from the threatening faction draw dashes in its color", () => {
     ])
   );
   // Hai phe đe dọa lẫn nhau: màu b – trống – màu a – trống.
-  assert.deepEqual(both[1]?.data?.dashColors, ["#abcdef", "#123456"]);
+  assert.equal(both[1]?.style?.stroke, "#abcdef");
+  assert.equal(both[1]?.data?.secondaryStyle?.stroke, "#123456");
   assert.equal(both[1]?.style?.strokeDasharray, "16 80");
   // Filter vẫn dim.
   assert.equal(both[1]?.style?.opacity, 0.1);
+});
+
+test("Defend threats use dots and alternate with frontline dashes in either route order", () => {
+  const routes = [
+    { source: "1-1", target: "2-1" },
+    { source: "2-1", target: "1-1" },
+  ];
+  const attackers = new Map([["1-1", "b"]]);
+  const edges = () =>
+    buildMapEdges(
+      routes,
+      islands,
+      factions,
+      false,
+      undefined,
+      undefined,
+      attackers,
+      undefined,
+      new Set(["1-1"])
+    );
+  for (const edge of edges()) {
+    assert.equal(edge.style?.strokeDasharray, "0 48");
+    assert.equal(edge.style?.strokeLinecap, "round");
+    assert.equal(edge.style?.stroke, "#abcdef");
+  }
+  attackers.set("2-1", "a");
+  const [forward, reverse] = edges();
+  for (const [dot, dash] of [
+    [forward.style, forward.data?.secondaryStyle],
+    [reverse.data?.secondaryStyle, reverse.style],
+  ]) {
+    assert.equal(dot?.stroke, "#abcdef");
+    assert.equal(dot?.strokeDasharray, "0 96");
+    assert.equal(dot?.strokeLinecap, "round");
+    assert.equal(dash?.stroke, "#123456");
+    assert.equal(dash?.strokeDasharray, "16 80");
+    assert.equal(
+      Math.abs(
+        Number(dot?.strokeDashoffset) - Number(dash?.strokeDashoffset) + 8
+      ),
+      48
+    );
+  }
 });
